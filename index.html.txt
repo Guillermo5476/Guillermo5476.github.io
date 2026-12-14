@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Académico | Cursos</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      margin: 0;
+      background-color: #f5f7fa;
+      color: #1f2937;
+    }
+    header {
+      background-color: #1e3a5f;
+      color: white;
+      padding: 24px 20px;
+      text-align: center;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      background-color: #ffffff;
+      padding: 12px;
+      border-bottom: 1px solid #d1d5db;
+    }
+    nav button {
+      background-color: #eef2f6;
+      color: #1e3a5f;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    nav button.activa {
+      background-color: #1e3a5f;
+      color: #ffffff;
+    }
+    main {
+      max-width: 900px;
+      margin: 24px auto;
+      background-color: #ffffff;
+      padding: 28px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+    .curso {
+      display: none;
+    }
+    .curso.activo {
+      display: block;
+    }
+    h2 {
+      color: #1e3a5f;
+      margin-top: 0;
+    }
+    .bloque {
+      background-color: #f9fafb;
+      border-left: 4px solid #1e3a5f;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Portal Académico de Cursos</h1>
+    <p>Selecciona tu asignatura en las pestañas para consultar guías, presentaciones y videos</p>
+  </header>
+
+  <nav>
+    <button class="activa" onclick="mostrarPestana('inicio', this)">Inicio</button>
+    <button onclick="mostrarPestana('estadistica', this)">Estadística</button>
+    <button onclick="mostrarPestana('discretas', this)">Matemáticas Discretas</button>
+    <button onclick="mostrarPestana('electrotecnia', this)">Electrotecnia Industrial</button>
+    <button onclick="mostrarPestana('ed', this)">Ecuaciones Diferenciales</button>
+    <button onclick="mostrarPestana('especiales', this)">Matemáticas Especiales</button>
+  </nav>
+
+  <main>
+    <section id="inicio" class="curso activo">
+      <h2>Bienvenido</h2>
+      <p>Este espacio reúne los materiales de apoyo de los cursos. Haz clic en la pestaña correspondiente a tu asignatura en la barra superior.</p>
+      <div class="bloque">
+        <strong>Cursos disponibles:</strong>
+        <ul>
+          <li>Estadística</li>
+          <li>Matemáticas Discretas</li>
+          <li>Electrotecnia Industrial</li>
+          <li>Ecuaciones Diferenciales</li>
+          <li>Matemáticas Especiales</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="estadistica" class="curso">
+      <h2>Estadística</h2>
+      <div class="bloque">
+        <h3>Documentos y presentaciones</h3>
+        <p>Próximamente: programa del curso, guías de ejercicios y presentaciones.</p>
+      </div>
+      <div class="bloque">
+        <h3>Videos de apoyo</h3>
+        <p>Próximamente: enlaces a videos explicativos.</p>
+      </div>
+    </section>
+
+    <section id="discretas" class="curso">
+      <h2>Matemáticas Discretas</h2>
+      <div class="bloque">
+        <h3>Documentos y presentaciones</h3>
+        <p>Próximamente: programa del curso, guías y diapositivas.</p>
+      </div>
+      <div class="bloque">
+        <h3>Videos de apoyo</h3>
+        <p>Próximamente: enlaces a videos explicativos.</p>
+      </div>
+    </section>
+
+    <section id="electrotecnia" class="curso">
+      <h2>Electrotecnia Industrial</h2>
+      <div class="bloque">
+        <h3>Documentos y presentaciones</h3>
+        <p>Próximamente: programa del curso, guías y presentaciones.</p>
+      </div>
+      <div class="bloque">
+        <h3>Videos de apoyo</h3>
+        <p>Próximamente: enlaces a videos explicativos.</p>
+      </div>
+    </section>
+
+    <section id="ed" class="curso">
+      <h2>Ecuaciones Diferenciales</h2>
+      <div class="bloque">
+        <h3>Documentos y presentaciones</h3>
+        <p>Próximamente: programa del curso, guías y diapositivas.</p>
+      </div>
+      <div class="bloque">
+        <h3>Videos de apoyo</h3>
+        <p>Próximamente: enlaces a videos explicativos.</p>
+      </div>
+    </section>
+
+    <section id="especiales" class="curso">
+      <h2>Matemáticas Especiales</h2>
+      <div class="bloque">
+        <h3>Documentos y presentaciones</h3>
+        <p>Próximamente: programa del curso, guías y presentaciones.</p>
+      </div>
+      <div class="bloque">
+        <h3>Videos de apoyo</h3>
+        <p>Próximamente: enlaces a videos explicativos.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function mostrarPestana(idCurso, botonClicado) {
+      document.querySelectorAll('.curso').forEach(sec => sec.classList.remove('activo'));
+      document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('activa'));
+      document.getElementById(idCurso).classList.add('activo');
+      botonClicado.classList.add('activa');
+    }
+  </script>
+
+</body>
+</html>
